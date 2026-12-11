@@ -50,18 +50,20 @@ select{flex:1;padding:12px;border-radius:12px;border:1.5px solid #ccc;font-size:
 .card h3 span{color:#1a6b35}
 .card .sub{font-size:13px;color:#888;margin:4px 0 6px}
 .card .meta{font-size:11.5px;color:#aaa;margin-bottom:14px}
-.row{display:flex;align-items:center;gap:10px;margin-bottom:13px}
-.row .day{width:92px;font-weight:700;font-size:13px;flex-shrink:0;color:#333}
-.row .track{flex:1;background:#eef2ee;height:30px;border-radius:999px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
-.row .fill{height:100%;border-radius:999px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:white;font-weight:800;font-size:12px;min-width:58px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.row .val-right{width:74px;text-align:right;font-size:13px;font-weight:700;color:#333}
-.line-box{background:linear-gradient(180deg,#fffaf0,#fff);border:1px solid #ffe6b0;border-radius:16px;padding:16px 12px 10px;margin-bottom:14px}
+/* UPGRADED HORIZONTAL BAR */
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.bar-row .day{width:88px;font-weight:700;font-size:13px;flex-shrink:0;color:#1a2e1a}
+.bar-row .track{flex:1;background:#e9f2e9;height:34px;border-radius:999px;overflow:hidden;position:relative;box-shadow:inset 0 2px 4px rgba(0,0,0,.08)}
+.bar-row .fill{height:100%;border-radius:999px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:white;font-weight:800;font-size:13px;min-width:64px;box-shadow:0 3px 10px rgba(0,0,0,.18);position:relative}
+.bar-row .fill::after{content:"";position:absolute;top:0;left:0;right:0;height:50%;background:rgba(255,255,255,.25);border-radius:999px 999px 0 0}
+.bar-row .val-right{width:78px;text-align:right;font-size:13px;font-weight:700;color:#333}
+/* FIXED LINE BOX */
+.line-box{background:linear-gradient(180deg,#fffaf0,#fff);border:1px solid #ffe6b0;border-radius:18px;padding:16px 12px 10px;margin-bottom:16px;box-shadow:0 4px 12px rgba(0,0,0,.04)}
 .line-box.green{background:linear-gradient(180deg,#f0fdf4,#fff);border-color:#bbf7d0}
-.line-box svg{width:100%;height:110px;display:block;overflow:visible}
-.line-labels{display:flex;justify-content:space-between;margin-top:6px}
+.line-box .line-title{font-size:12px;font-weight:800;text-align:center;margin-bottom:8px}
+.line-box svg{width:100%;height:140px;display:block;overflow:visible}
+.line-labels{display:flex;justify-content:space-between;margin-top:8px}
 .line-labels span{font-size:11px;font-weight:700;color:#555;text-align:center;flex:1}
-.line-vals{display:flex;justify-content:space-between;margin-bottom:2px}
-.line-vals span{font-size:11px;font-weight:800;text-align:center;flex:1}
 .legend-row{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
 .legend-row span{font-size:12px;font-weight:600;background:#f2f8f2;padding:6px 10px;border-radius:999px}
 .result{background:linear-gradient(90deg,#e8f5e9,#f1f8e9);border-left:5px solid #1a6b35;border-radius:12px;padding:14px;margin-top:14px;font-size:14.5px;line-height:1.6}
@@ -78,13 +80,11 @@ footer{text-align:center;font-size:12px;color:#888;padding:16px;line-height:1.5}
 <span class="date-badge">📅 FIXED DATE: Dec 7 - Dec 11, 2026</span>
 <div class="today-card"><div class="emoji" id="todayEmoji">🌦️</div><div><b id="todayTitle">Light Rain Today</b><br><span id="todaySub">Rain 4.1 mm — be careful</span></div></div>
 </div>
-
 <div class="best-title"><h2>🏆 Best Day This Week</h2><p>Dec 7-11 • Spray + Water</p></div>
 <div class="best-grid">
 <div class="best-card"><div>👑</div><div class="big-icon">🧴</div><div class="label">BEST DAY TO SPRAY</div><div class="date" id="sprayDate">Tue, Dec 8</div><div class="desc" id="sprayDesc">Rain only 0.5 mm — driest day.</div><span class="badge-spray">⭐ BEST SPRAY DAY</span></div>
 <div class="best-card blue"><div>💧</div><div class="big-icon">💧</div><div class="label">BEST DAY TO WATER</div><div class="date" id="waterDate">Mon, Dec 7</div><div class="desc" id="waterDesc">Soil 0.000</div><span class="badge-water">💧 WATER DAY</span></div>
 </div>
-
 <div class="place-card"><b>📍 Place</b>
 <select id="city">
 <option value="7.7833,122.5833">Ipil</option>
@@ -107,7 +107,6 @@ footer{text-align:center;font-size:12px;color:#888;padding:16px;line-height:1.5}
 </div>
 <button class="update-btn" onclick="loadData()">🔄 Update Dashboard</button>
 <div class="today-line" id="todayLine">Dec 7-11, 2026 — <span>Tungawan</span></div>
-
 <div class="stats">
 <div class="stat"><div class="lbl">🌡️ Today Max Temp</div><div class="val" id="statTemp">30°C</div><div class="sub">Dec 11</div></div>
 <div class="stat"><div class="lbl">🌧️ Rain Dec 7-11</div><div class="val" id="statRain">18.8 mm</div><div class="sub">Total 5 days</div></div>
@@ -125,9 +124,8 @@ footer{text-align:center;font-size:12px;color:#888;padding:16px;line-height:1.5}
 <div class="card">
 <h3>Chart 2: Soil Temperature & <span>Soil Moisture</span></h3><p class="sub">Do I need to water? — Dec 7-11</p><p class="meta">Daily average soil_temperature_0cm + soil_moisture_0_to_1cm — API 1 Forecast | Line + Bar with two y-axes | Position + Length</p>
 <div class="line-box green">
-<div style="font-size:12px;font-weight:700;color:#dc2626;text-align:center;margin-bottom:6px">🔴 LINE = Soil Temperature (°C) — Left Axis</div>
-<div class="line-vals" id="tempVals"></div>
-<svg id="tempSvg" viewBox="0 0 100 30" preserveAspectRatio="none"></svg>
+<div class="line-title" style="color:#dc2626">🔴 LINE = Soil Temperature (°C) — Left Axis</div>
+<svg id="tempSvg" viewBox="0 0 700 200" preserveAspectRatio="none"></svg>
 <div class="line-labels" id="tempLabels"></div>
 </div>
 <div id="chart2"></div>
@@ -138,9 +136,8 @@ footer{text-align:center;font-size:12px;color:#888;padding:16px;line-height:1.5}
 <div class="card">
 <h3>Chart 3: <span>Air Quality (PM2.5)</span></h3><p class="sub">Safe to spray? — Dec 7-11</p><p class="meta">Daily average pm2_5 — API 2 Air Quality | Line | Quantitative over time | Position</p>
 <div class="line-box">
-<div style="font-size:12px;font-weight:700;color:#d97706;text-align:center;margin-bottom:6px">🟠 LINE = PM2.5 — Low line = Clean air</div>
-<div class="line-vals" id="pmVals"></div>
-<svg id="pmSvg" viewBox="0 0 100 30" preserveAspectRatio="none"></svg>
+<div class="line-title" style="color:#d97706">🟠 LINE = PM2.5 — Low line = Clean air</div>
+<svg id="pmSvg" viewBox="0 0 700 200" preserveAspectRatio="none"></svg>
 <div class="line-labels" id="pmLabels"></div>
 </div>
 <div id="chart3"></div>
@@ -154,7 +151,25 @@ footer{text-align:center;font-size:12px;color:#888;padding:16px;line-height:1.5}
 function fmt(d){return new Date(d+'T00:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}
 function fmtShort(d){return new Date(d+'T00:00:00').toLocaleDateString('en-US',{weekday:'short',day:'numeric'});}
 function avgPerDay(times,values){var map={};times.forEach(function(t,i){var d=t.slice(0,10);if(!map[d])map[d]=[];if(values[i]!=null)map[d].push(values[i]);});return Object.keys(map).sort().map(function(d){var a=map[d];return a.length?a.reduce(function(x,y){return x+y},0)/a.length:0;});}
-function makeLine(svgId,vals,color){var max=Math.max.apply(null,vals),min=Math.min.apply(null,vals);var pts=vals.map(function(v,i){var x=(i/(vals.length-1))*100;var y=28-((v-min)/((max-min)||1)*22+3);return x.toFixed(1)+','+y.toFixed(1);});var svg=document.getElementById(svgId);var html='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />';vals.forEach(function(v,i){var x=(i/(vals.length-1))*100;var y=28-((v-min)/((max-min)||1)*22+3);html+='<circle cx="'+x+'" cy="'+y+'" r="2.2" fill="white" stroke="'+color+'" stroke-width="1.8" />';});svg.innerHTML=html;}
+function makeLine(svgId,vals,color,unit){
+var max=Math.max.apply(null,vals),min=Math.min.apply(null,vals);
+var W=700,H=200,padX=50,padTop=28,padBot=20;
+var pts=vals.map(function(v,i){var x=padX+(i/(vals.length-1))*(W-padX*2);var y=padTop+(1-((v-min)/((max-min)||1)))*(H-padTop-padBot);return {x:x,y:y,v:v};});
+var svg=document.getElementById(svgId);
+var linePts=pts.map(function(p){return p.x.toFixed(1)+','+p.y.toFixed(1)}).join(' ');
+var areaPts=pts[0].x+',200 '+linePts+' '+pts[pts.length-1].x+',200';
+var html='';
+html+='<line x1="50" y1="28" x2="50" y2="180" stroke="#e5e7eb" stroke-width="1" />';
+html+='<line x1="50" y1="180" x2="650" y2="180" stroke="#e5e7eb" stroke-width="1" />';
+html+='<line x1="50" y1="104" x2="650" y2="104" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="4 4" />';
+html+='<polygon points="'+areaPts+'" fill="'+color+'" opacity="0.12" />';
+html+='<polyline points="'+linePts+'" fill="none" stroke="'+color+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />';
+pts.forEach(function(p){
+html+='<circle cx="'+p.x+'" cy="'+p.y+'" r="9" fill="white" stroke="'+color+'" stroke-width="3" />';
+html+='<text x="'+p.x+'" y="'+(p.y-16)+'" text-anchor="middle" font-size="16" font-weight="800" fill="'+color+'">'+p.v.toFixed(1)+unit+'</text>';
+});
+svg.innerHTML=html;
+}
 function drawAll(labels,rain,soilTemp,soilMoist,pm25,maxTemp){
 var cityName=document.getElementById('city').options[document.getElementById('city').selectedIndex].text;
 var maxRain=Math.max.apply(null,rain);
@@ -178,22 +193,20 @@ document.getElementById('sprayDate').innerText=fmt(labels[bestSpray]);
 document.getElementById('sprayDesc').innerText='Rain only '+rain[bestSpray].toFixed(1)+' mm — driest day. Also good: '+fmt(labels[sorted[1].i])+' ('+rain[sorted[1].i].toFixed(1)+' mm)';
 document.getElementById('waterDate').innerText=fmt(labels[waterIdx]);
 document.getElementById('waterDesc').innerText='Soil '+soilMoist[waterIdx].toFixed(3);
-var h1='';labels.forEach(function(d,i){var pct=maxRain>0?(rain[i]/maxRain*100):0;var isBest=i===bestSpray;var bg=isBest?'linear-gradient(90deg,#facc15,#f59e0b)':'linear-gradient(90deg,#60a5fa,#2563eb)';h1+='<div class="row"><div class="day">'+fmt(d)+'</div><div class="track"><div class="fill" style="width:'+Math.max(pct,16)+'%;background:'+bg+'">'+rain[i].toFixed(1)+'</div></div><div class="val-right">'+rain[i].toFixed(1)+' mm</div></div>';});
+var h1='';labels.forEach(function(d,i){var pct=maxRain>0?(rain[i]/maxRain*100):0;var isBest=i===bestSpray;var bg=isBest?'linear-gradient(90deg,#facc15,#f59e0b)':'linear-gradient(90deg,#60a5fa,#2563eb)';h1+='<div class="bar-row"><div class="day">'+fmt(d)+'</div><div class="track"><div class="fill" style="width:'+Math.max(pct,16)+'%;background:'+bg+'">'+rain[i].toFixed(1)+'</div></div><div class="val-right">'+rain[i].toFixed(1)+' mm</div></div>';});
 document.getElementById('chart1').innerHTML=h1;
 var rainyDays=labels.filter(function(d,i){return rain[i]>=2}).map(function(d){return fmt(d)+' ('+rain[labels.indexOf(d)].toFixed(1)+' mm)';});
 document.getElementById('result1').innerHTML='<b>Result:</b> Total rain Dec 7-11 <b>'+totalRain.toFixed(1)+' mm</b>. Rainiest <b>'+fmt(labels[rainiest])+' ('+rain[rainiest].toFixed(1)+' mm)</b>. Rainy days '+rainyDays.join(', ')+'.';
-document.getElementById('tempVals').innerHTML=soilTemp.map(function(v){return '<span style="color:#dc2626">'+v.toFixed(1)+'°</span>'}).join('');
 document.getElementById('tempLabels').innerHTML=labels.map(function(d){return '<span>'+fmtShort(d)+'</span>'}).join('');
-makeLine('tempSvg',soilTemp,'#ef4444');
-var h2='';labels.forEach(function(d,i){var pct=(soilMoist[i]/0.4*100);h2+='<div class="row"><div class="day">'+fmt(d)+'</div><div class="track"><div class="fill" style="width:'+Math.max(pct,14)+'%;background:linear-gradient(90deg,#4ade80,#16a34a)">'+soilMoist[i].toFixed(3)+'</div></div><div class="val-right">'+soilTemp[i].toFixed(1)+'°C / '+soilMoist[i].toFixed(3)+'</div></div>';});
+makeLine('tempSvg',soilTemp,'#ef4444','°');
+var h2='';labels.forEach(function(d,i){var pct=(soilMoist[i]/0.4*100);h2+='<div class="bar-row"><div class="day">'+fmt(d)+'</div><div class="track"><div class="fill" style="width:'+Math.max(pct,14)+'%;background:linear-gradient(90deg,#4ade80,#16a34a)">'+soilMoist[i].toFixed(3)+'</div></div><div class="val-right">'+soilTemp[i].toFixed(1)+'°C / '+soilMoist[i].toFixed(3)+'</div></div>';});
 document.getElementById('chart2').innerHTML=h2;
 var avgTemp=soilTemp.reduce(function(a,b){return a+b},0)/soilTemp.length;
 document.getElementById('result2').innerHTML='<b>Result:</b> Avg soil <b>'+avgMoist.toFixed(3)+'</b>. Water on <b>'+fmt(labels[waterIdx])+'</b>. Soil temp <b>'+avgTemp.toFixed(1)+'°C</b>. '+(avgMoist>0.15?'Moisture is above 0.15, farmer does NOT need to water.':'Moisture is below 0.15, farmer needs to water.');
-document.getElementById('pmVals').innerHTML=pm25.map(function(v){return '<span style="color:#d97706">'+v.toFixed(1)+'</span>'}).join('');
 document.getElementById('pmLabels').innerHTML=labels.map(function(d){return '<span>'+fmtShort(d)+'</span>'}).join('');
-makeLine('pmSvg',pm25,'#f59e0b');
+makeLine('pmSvg',pm25,'#f59e0b','');
 var maxPm=Math.max.apply(null,pm25);
-var h3='';labels.forEach(function(d,i){var pct=maxPm>0?(pm25[i]/maxPm*100):0;h3+='<div class="row"><div class="day">'+fmt(d)+'</div><div class="track"><div class="fill" style="width:'+Math.max(pct,16)+'%;background:linear-gradient(90deg,#fbbf24,#f59e0b)">'+pm25[i].toFixed(1)+'</div></div><div class="val-right">'+pm25[i].toFixed(1)+' µg/m³</div></div>';});
+var h3='';labels.forEach(function(d,i){var pct=maxPm>0?(pm25[i]/maxPm*100):0;h3+='<div class="bar-row"><div class="day">'+fmt(d)+'</div><div class="track"><div class="fill" style="width:'+Math.max(pct,16)+'%;background:linear-gradient(90deg,#fbbf24,#f59e0b)">'+pm25[i].toFixed(1)+'</div></div><div class="val-right">'+pm25[i].toFixed(1)+' µg/m³</div></div>';});
 document.getElementById('chart3').innerHTML=h3;
 var avgPm=pm25.reduce(function(a,b){return a+b},0)/pm25.length;
 document.getElementById('result3').innerHTML='<b>Result:</b> Average PM2.5 is <b>'+avgPm.toFixed(1)+' µg/m³</b>. Air is clean — safe to spray. Best <b>'+fmt(labels[bestSpray])+' ('+rain[bestSpray].toFixed(1)+' mm)</b>.';
@@ -212,4 +225,4 @@ Promise.all([fetch(weatherUrl).then(function(r){return r.json()}),fetch(airUrl).
 loadData();
 </script>
 </body>
-                                                                                                                   </html>
+                                                                                              </html>
