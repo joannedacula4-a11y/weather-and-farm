@@ -15,4 +15,4 @@ Example Request URL:
 https://air-quality-api.open-meteo.com/v1/air-quality?latitude=7.4236&longitude=122.5886&start_date=2026-12-07&end_date=2026-12-13&hourly=pm2_5&timezone=auto
 
 Live App
-Live app link (Vercel): https://weather-and-soil-moisture-8riuokmmx-joannedacula4-a11y.vercel.app/
+Live app link (Vercel):https://weather-and-soil-moisture-ecru.vercel.app/
