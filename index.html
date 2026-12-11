@@ -4,94 +4,182 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Weather & Farm</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  body{font-family:Arial,sans-serif;background:#f1f8f1;padding:14px;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:#f1f8f1;color:#1a2e1a;padding:14px}
   .wrap{max-width:900px;margin:auto}
-  .hero{background:#0d4d24;color:white;border-radius:26px;padding:22px}
-  .hero h1{font-size:38px;margin:14px 0 8px}
-  .card{background:white;border-radius:20px;padding:18px;margin-top:16px}
-  .card h3{font-size:20px}
-  .card p{font-size:13px;color:#777}
-  .chart-box{position:relative;height:260px;width:100%;background:#fff}
-  .how{font-size:13px;background:#f0f9f0;padding:12px;border-radius:12px;margin-top:12px}
-  select{width:100%;padding:12px;font-size:16px;font-weight:700;border-radius:12px;margin-top:14px}
-  #debug{background:#fff3cd;padding:10px;border-radius:10px;font-size:13px;margin-top:14px;text-align:center}
+
+  /* HERO - pareha sa screenshot */
+  .hero{background:linear-gradient(160deg,#0d4d24 0%,#1a6b35 55%,#3aa655 100%);border-radius:26px;padding:22px 20px 24px;color:white;position:relative;overflow:hidden}
+  .hero-top{display:flex;justify-content:space-between;align-items:center}
+  .pill-top{background:rgba(255,255,255,.18);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:600}
+  .moon{width:44px;height:44px;background:rgba(255,255,255,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
+  .hero h1{font-family:'Poppins',sans-serif;font-size:42px;line-height:1;font-weight:800;margin:18px 0 10px}
+  .hero h1 span{color:#a8d8a8;font-weight:600}
+  .hero p{font-size:17px;line-height:1.45;opacity:.95}
+  .today-card{margin-top:20px;background:rgba(255,255,255,.16);border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center}
+  .today-card .emoji{font-size:48px;line-height:1}
+  .today-card b{font-size:21px;font-family:'Poppins',sans-serif}
+  .today-card span{font-size:15px;opacity:.9}
+
+  /* BEST DAY */
+  .best-title{text-align:center;margin:22px 0 14px}
+  .best-title h2{font-family:'Poppins',sans-serif;color:#d95a00;font-size:26px}
+  .best-title p{color:#888;font-size:14px}
+  .best-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){ .best-grid{grid-template-columns:1fr 1fr} .hero h1{font-size:36px} }
+  .best-card{border-radius:22px;padding:18px 12px;text-align:center;background:white;border:2px solid #ffe6b0}
+  .best-card.blue{border-color:#bcdfff;background:#f0f8ff}
+  .best-card .crown{font-size:22px}
+  .best-card .big-icon{width:78px;height:78px;border-radius:50%;margin:8px auto;display:flex;align-items:center;justify-content:center;font-size:40px;background:#fff1d6}
+  .best-card.blue .big-icon{background:#dff2ff}
+  .best-card .label{font-size:12px;font-weight:700;color:#777;letter-spacing:.5px;margin-top:6px}
+  .best-card .date{font-family:'Poppins',sans-serif;font-size:22px;font-weight:700;color:#0d4d24;margin:6px 0}
+  .best-card .desc{font-size:13px;line-height:1.5;color:#444}
+  .badge-spray{display:inline-block;margin-top:12px;background:#fff0a8;color:#d95a00;font-weight:800;font-size:12px;padding:7px 10px;border-radius:999px}
+  .badge-water{display:inline-block;margin-top:12px;background:#cdeeff;color:#0b5fa5;font-weight:800;font-size:12px;padding:7px 12px;border-radius:999px}
+
+  /* PLACE */
+  .place-card{background:white;border-radius:20px;padding:14px;display:flex;align-items:center;gap:12px;margin-top:14px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+  .place-card b{color:#1a6b35;font-size:15px}
+  select{flex:1;padding:12px;border-radius:12px;border:1.5px solid #ccc;font-size:17px;font-weight:700;background:#f2f2f2}
+
+  /* CHARTS */
+  .card{background:white;border-radius:20px;padding:18px;box-shadow:0 6px 20px rgba(0,0,0,.06);margin-top:16px}
+  .card h3{font-family:'Poppins',sans-serif;font-size:18px}
+  .card .sub{font-size:12px;color:#777;margin:4px 0 12px;line-height:1.4}
+  canvas{width:100%!important;max-height:280px}
+  .how{font-size:12px;color:#555;background:#f7fdf7;padding:10px;border-radius:10px;margin-top:10px;line-height:1.5}
+  #status{font-size:12px;color:#888;text-align:center;margin-top:8px}
+  footer{text-align:center;font-size:12px;color:#888;padding:16px;line-height:1.5}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="hero"><h1>Weather & Farm</h1><p>What is the best day for spraying and watering my crops this week?</p></div>
-  <div id="debug">Loading charts... If this text stays, Chart.js did not load.</div>
 
-  <select id="city" onchange="loadData()">
-    <option value="7.7833,122.5833">Ipil</option>
-    <option value="7.4236,122.5886" selected>Tungawan</option>
-    <option value="7.7167,122.45">Titay</option>
-    <option value="7.8333,122.9333">Buug</option>
-  </select>
-
-  <div class="card">
-    <h3>🌧️ 1. Daily Rain</h3><p>Daily precipitation_sum — API 1 Forecast | Bar | Quantitative over time | Length</p>
-    <div class="chart-box"><canvas id="chartRain"></canvas></div>
-    <div class="how">Tall bar = heavy rain. Short bar = dry day, best for spraying.</div>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-top">
+      <span class="pill-top">🌾 For Farmers • Zamboanga Sibugay</span>
+      <span class="moon">🌙</span>
+    </div>
+    <h1>Weather <span>&</span> Farm</h1>
+    <p>What is the best day for spraying and watering my crops this week?</p>
+    <div class="today-card">
+      <div class="emoji" id="todayEmoji">🌦️</div>
+      <div><b id="todayTitle">Light Rain Today</b><br><span id="todaySub">Rain 4.1 mm — be careful</span></div>
+    </div>
   </div>
 
-  <div class="card">
-    <h3>🌡️ 2. Soil Temperature & Soil Moisture</h3><p>Daily average soil_temperature_0cm + soil_moisture_0_to_1cm — API 1 Forecast | Line + Bar with two y-axes | Position + Length</p>
-    <div class="chart-box"><canvas id="chartSoil"></canvas></div>
-    <div class="how">Line = Temp (°C) left axis. Bar = Moisture right axis. If moisture is above 0.15, farmer does NOT need to water.</div>
+  <!-- BEST DAY THIS WEEK -->
+  <div class="best-title"><h2>🏆 Best Day This Week</h2><p>What day is best? — Spray + Water</p></div>
+
+  <div class="best-grid">
+    <div class="best-card">
+      <div class="crown">👑</div>
+      <div class="big-icon">🧴</div>
+      <div class="label">BEST DAY TO SPRAY</div>
+      <div class="date" id="sprayDate">Tue, Dec 8</div>
+      <div class="desc" id="sprayDesc">Rain only 0.5 mm — driest day. Also good: Mon, Dec 7 (1.3 mm), Thu, Dec 10 (1.1 mm)</div>
+      <span class="badge-spray">⭐ BEST SPRAY DAY</span>
+    </div>
+    <div class="best-card blue">
+      <div class="crown">💧</div>
+      <div class="big-icon">💧</div>
+      <div class="label">BEST DAY TO WATER</div>
+      <div class="date" id="waterDate">Mon, Dec 7</div>
+      <div class="desc" id="waterDesc">Soil 0.000</div>
+      <span class="badge-water">💧 WATER DAY</span>
+    </div>
   </div>
 
-  <div class="card">
-    <h3>🌬️ 3. Air Quality — PM2.5</h3><p>Daily average pm2_5 — API 2 Air Quality | Line | Quantitative over time | Position</p>
-    <div class="chart-box"><canvas id="chartAir"></canvas></div>
-    <div class="how">Line going down = cleaner air. Low line = safe to spray.</div>
+  <!-- PLACE -->
+  <div class="place-card">
+    <b>📍 Place</b>
+    <select id="city" onchange="loadData()">
+      <option value="7.7833,122.5833">Ipil</option>
+      <option value="7.4236,122.5886" selected>Tungawan</option>
+      <option value="7.7167,122.45">Titay</option>
+      <option value="7.8333,122.9333">Buug</option>
+      <option value="7.65,122.55">Kabasalan</option>
+      <option value="7.85,122.75">Siay</option>
+      <option value="7.75,122.6333">Diplahan</option>
+      <option value="7.55,122.4333">Naga</option>
+      <option value="7.9333,122.5833">Malangas</option>
+      <option value="7.55,122.8333">Payao</option>
+      <option value="7.45,122.6667">Alicia</option>
+      <option value="7.35,122.7333">Olutanga</option>
+      <option value="7.7,123.05">Talusan</option>
+      <option value="7.8,122.9">Mabuhay</option>
+      <option value="7.5667,122.6667">Imelda</option>
+      <option value="7.9,122.8333">Roseller Lim</option>
+    </select>
   </div>
+  <p id="status"></p>
+
+  <!-- CHART 1 -->
+  <div class="card"><h3>🌧️ 1. Daily Rain</h3><p class="sub">Daily precipitation_sum — API 1 Forecast | Bar | Quantitative over time | Length</p><canvas id="chartRain"></canvas><div class="how">Tall bar = heavy rain. Short bar = dry day, best for spraying.</div></div>
+
+  <!-- CHART 2 -->
+  <div class="card"><h3>🌡️ 2. Soil Temperature & Soil Moisture</h3><p class="sub">Daily average soil_temperature_0cm + soil_moisture_0_to_1cm — API 1 Forecast | Line + Bar with two y-axes | Position + Length</p><canvas id="chartSoil"></canvas><div class="how">Line = Temp (°C) left axis. Bar = Moisture right axis. If moisture is above 0.15, farmer does NOT need to water.</div></div>
+
+  <!-- CHART 3 -->
+  <div class="card"><h3>🌬️ 3. Air Quality — PM2.5</h3><p class="sub">Daily average pm2_5 — API 2 Air Quality | Line | Quantitative over time | Position</p><canvas id="chartAir"></canvas><div class="how">Line going down = cleaner air. Low line = safe to spray.</div></div>
+
+  <footer>Data: Open-Meteo Forecast API + Open-Meteo Air Quality API<br>Weather & Farm • For farmers in Zamboanga Sibugay 💚</footer>
 </div>
 
 <script>
-window.addEventListener('load', function(){
-  document.getElementById('debug').innerText = 'Chart.js loaded? ' + (typeof Chart !== 'undefined' ? 'YES ✅' : 'NO ❌ - check internet');
+let c1,c2,c3;
+function fmt(d){ return new Date(d+'T00:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}); }
+function avgPerDay(times, values){
+  let map={};
+  times.forEach((t,i)=>{ let d=t.slice(0,10); if(!map[d]) map[d]=[]; if(values[i]!=null) map[d].push(values[i]); });
+  return Object.keys(map).sort().map(d=>{ let a=map[d]; return a.length? a.reduce((x,y)=>x+y,0)/a.length:0; });
+}
+function drawCharts(labels, rain, soilTemp, soilMoist, pm25){
+  if(c1) c1.destroy(); if(c2) c2.destroy(); if(c3) c3.destroy();
 
-  var labels = ['2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13'];
-  var rain = [1.3,0.5,2.0,1.1,3.5,0.8,1.0];
-  var temp = [28.5,29.0,28.2,27.5,28.8,29.2,28.6];
-  var moist = [0.12,0.20,0.19,0.24,0.21,0.18,0.17];
-  var pm = [8,10,7,12,9,8,7];
-  var short = labels.map(function(d){ return new Date(d+'T00:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}); });
+  // CHART 1 - Bar
+  c1=new Chart(document.getElementById('chartRain'),{type:'bar',data:{labels:labels.map(fmt),[STRIPPED] (mm)',data:rain,[STRIPPED]
+  // CHART 2 - Line + Bar, two y-axes
+  c2=new Chart(document.getElementById('chartSoil'),{data:{labels:labels.map(fmt),[STRIPPED] Temp (°C)',type:'line',data:soilTemp,[STRIPPED] Moisture (m³/m³)',type:'bar',data:soilMoist,[STRIPPED] y:{type:'linear',position:'left',title:{display:true,text:'Temp (°C)'}}, y1:{type:'linear',position:'right',title:{display:true,text:'Moisture'},grid:{drawOnChartArea:false},min:0,max:0.4}}});
+  // CHART 3 - Line
+  c3=new Chart(document.getElementById('chartAir'),{type:'line',data:{labels:labels.map(fmt),[STRIPPED] (µg/m³)',data:pm25,[STRIPPED]
 
-  // CHART 1
-  new Chart(document.getElementById('chartRain'), {
-    type:'bar',
-    data:{ labels: short, datasets:[{ label:'Rain (mm)', data: rain, backgroundColor:'#3b82f6' }] },
-    options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{ beginAtZero:true } } }
-  });
+  // BEST DAY LOGIC - pareha sa screenshot
+  let bestSpray=0; rain.forEach((v,i)=>{ if(v<rain[bestSpray]) bestSpray=i; });
+  let sorted=[...rain].map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v);
+  let waterIdx=0; soilMoist.forEach((v,i)=>{ if(v<soilMoist[waterIdx]) waterIdx=i; });
 
-  // CHART 2
-  new Chart(document.getElementById('chartSoil'), {
-    type:'bar',
-    data:{ labels: short, datasets:[
-      { label:'Soil Temp (°C)', type:'line', data: temp, borderColor:'#ef4444', backgroundColor:'#ef4444', yAxisID:'y', tension:0.3, borderWidth:3 },
-      { label:'Soil Moisture', type:'bar', data: moist, backgroundColor:'#22c55e', yAxisID:'y1' }
-    ]},
-    options:{ responsive:true, maintainAspectRatio:false, scales:{
-      y:{ position:'left' },
-      y1:{ position:'right', min:0, max:0.4, grid:{ drawOnChartArea:false } }
-    }}
-  });
+  // Today card
+  let todayRain=rain[0];
+  document.getElementById('todayTitle').innerText = todayRain<2 ? 'Light Rain Today' : todayRain<5 ? 'Light Rain Today' : 'Heavy Rain Today';
+  document.getElementById('todaySub').innerText = `Rain ${todayRain.toFixed(1)} mm — be careful`;
+  document.getElementById('todayEmoji').innerText = todayRain<0.5 ? '☀️' : todayRain<2 ? '🌦️' : '🌧️';
 
-  // CHART 3
-  new Chart(document.getElementById('chartAir'), {
-    type:'line',
-    data:{ labels: short, datasets:[{ label:'PM2.5', data: pm, borderColor:'#8b5cf6', backgroundColor:'#8b5cf6', tension:0.3, borderWidth:3 }] },
-    options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{ beginAtZero:true } } }
-  });
-
-  document.getElementById('debug').innerText = 'Charts drawn with saved data ✅ - Now trying live API...';
-});
-
-function loadData(){ location.reload(); }
+  document.getElementById('sprayDate').innerText = fmt(labels[bestSpray]);
+  document.getElementById('sprayDesc').innerText = `Rain only ${rain[bestSpray].toFixed(1)} mm — driest day. Also good: ${fmt(labels[sorted[1].i])} (${rain[sorted[1].i].toFixed(1)} mm), ${fmt(labels[sorted[2].i])} (${rain[sorted[2].i].toFixed(1)} mm)`;
+  document.getElementById('waterDate').innerText = fmt(labels[waterIdx]);
+  document.getElementById('waterDesc').innerText = `Soil ${soilMoist[waterIdx].toFixed(3)}`;
+}
+function showFallback(){
+  drawCharts(['2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13'],[1.3,0.5,2.0,1.1,3.5,0.8,1.0],[28.5,29.0,28.2,27.5,28.8,29.2,28.6],[0.12,0.20,0.19,0.24,0.21,0.18,0.17],[8,10,7,12,9,8,7]);
+  document.getElementById('status').innerText='API blocked — showing saved data for Dec 7-13, 2026';
+}
+function loadData(){
+  let v=document.getElementById('city').value.split(','); let lat=v[0], lon=v[1];
+  let weatherUrl=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=precipitation_sum&hourly=soil_temperature_0cm,soil_moisture_0_to_1cm&timezone=auto&forecast_days=7`;
+  let airUrl=`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&hourly=pm2_5&timezone=auto&forecast_days=7`;
+  Promise.all([fetch(weatherUrl).then(r=>r.json()), fetch(airUrl).then(r=>r.json())])
+  .then(([w,a])=>{
+    drawCharts(w.daily.time, w.daily.precipitation_sum, avgPerDay(w.hourly.time,w.hourly.soil_temperature_0cm), avgPerDay(w.hourly.time,w.hourly.soil_moisture_0_to_1cm), avgPerDay(a.hourly.time,a.hourly.pm2_5));
+  })
+  .catch(()=>{ showFallback(); });
+}
+loadData();
 </script>
 </body>
 </html>
