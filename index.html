@@ -4,72 +4,69 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Weather & Farm</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',sans-serif;background:#eef7ee;color:#1a2e1a;padding:14px}
+body{font-family:'Nunito',sans-serif;background:#eef7ee;color:#1a2e1a;padding:14px;font-weight:400}
 .wrap{max-width:900px;margin:auto}
 .hero{background:linear-gradient(160deg,#0d4d24,#1a6b35 55%,#3aa655);border-radius:26px;padding:22px 20px 24px;color:white}
 .hero-top{display:flex;justify-content:space-between;align-items:center}
 .pill-top{background:rgba(255,255,255,.18);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:600}
 .moon{width:44px;height:44px;background:rgba(255,255,255,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
-.hero h1{font-family:'Poppins',sans-serif;font-size:42px;line-height:1;font-weight:800;margin:18px 0 10px}
+.hero h1{font-family:'Nunito',sans-serif;font-size:40px;line-height:1.05;font-weight:700;margin:18px 0 10px;letter-spacing:-0.5px}
 .hero h1 span{color:#a8d8a8}
-.hero p{font-size:17px;line-height:1.45}
+.hero p{font-size:16px;line-height:1.5;font-weight:400;opacity:.95}
 .today-card{margin-top:20px;background:rgba(255,255,255,.16);border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center}
 .today-card .emoji{font-size:48px}
-.today-card b{font-size:21px;font-family:'Poppins',sans-serif}
-.today-card span{font-size:15px;opacity:.9}
+.today-card b{font-size:20px;font-family:'Nunito',sans-serif;font-weight:700}
+.today-card span{font-size:15px;opacity:.9;font-weight:400}
 .best-title{text-align:center;margin:22px 0 14px}
-.best-title h2{font-family:'Poppins',sans-serif;color:#d95a00;font-size:26px}
-.best-title p{color:#888;font-size:14px}
+.best-title h2{font-family:'Nunito',sans-serif;color:#d95a00;font-size:25px;font-weight:700}
+.best-title p{color:#888;font-size:14px;font-weight:400}
 .best-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .best-card{border-radius:22px;padding:18px 12px;text-align:center;background:white;border:2px solid #ffe6b0}
 .best-card.blue{border-color:#bcdfff;background:#f0f8ff}
 .best-card .big-icon{width:78px;height:78px;border-radius:50%;margin:8px auto;display:flex;align-items:center;justify-content:center;font-size:40px;background:#fff1d6}
 .best-card.blue .big-icon{background:#dff2ff}
-.best-card .label{font-size:12px;font-weight:700;color:#777}
-.best-card .date{font-family:'Poppins',sans-serif;font-size:22px;font-weight:700;color:#0d4d24;margin:6px 0}
-.best-card .desc{font-size:13px;line-height:1.5;color:#444}
-.badge-spray{display:inline-block;margin-top:12px;background:#fff0a8;color:#d95a00;font-weight:800;font-size:12px;padding:7px 10px;border-radius:999px}
-.badge-water{display:inline-block;margin-top:12px;background:#cdeeff;color:#0b5fa5;font-weight:800;font-size:12px;padding:7px 12px;border-radius:999px}
+.best-card .label{font-size:12px;font-weight:700;color:#777;letter-spacing:.3px}
+.best-card .date{font-family:'Nunito',sans-serif;font-size:21px;font-weight:700;color:#0d4d24;margin:6px 0}
+.best-card .desc{font-size:13px;line-height:1.5;color:#444;font-weight:400}
+.badge-spray{display:inline-block;margin-top:12px;background:#fff0a8;color:#d95a00;font-weight:700;font-size:12px;padding:7px 10px;border-radius:999px}
+.badge-water{display:inline-block;margin-top:12px;background:#cdeeff;color:#0b5fa5;font-weight:700;font-size:12px;padding:7px 12px;border-radius:999px}
 .place-card{background:white;border-radius:20px;padding:14px;display:flex;align-items:center;gap:12px;margin-top:14px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
-.place-card b{color:#1a6b35;font-size:15px}
-select{flex:1;padding:12px;border-radius:12px;border:1.5px solid #ccc;font-size:17px;font-weight:700;background:#f2f2f2}
-.update-btn{width:100%;margin-top:14px;background:#1a6b35;color:white;border:none;padding:16px;border-radius:14px;font-size:18px;font-weight:700;font-family:'Poppins',sans-serif;cursor:pointer}
-.today-line{background:white;border-radius:14px;padding:14px;margin-top:14px;text-align:center;font-weight:600;color:#1a6b35;font-size:16px}
+.place-card b{color:#1a6b35;font-size:15px;font-weight:700}
+select{flex:1;padding:12px;border-radius:12px;border:1.5px solid #ccc;font-size:16px;font-weight:600;background:#f2f2f2;font-family:'Nunito',sans-serif}
+.update-btn{width:100%;margin-top:14px;background:#1a6b35;color:white;border:none;padding:15px;border-radius:14px;font-size:17px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer}
+.today-line{background:white;border-radius:14px;padding:14px;margin-top:14px;text-align:center;font-weight:600;color:#1a6b35;font-size:15px}
 .today-line span{color:#e67e00}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .stat{background:white;border-radius:18px;padding:16px}
 .stat .lbl{font-size:13px;color:#777;font-weight:600}
-.stat .val{font-size:34px;font-weight:800;font-family:'Poppins',sans-serif;margin:4px 0}
-.stat .sub{font-size:13px;color:#999}
+.stat .val{font-size:32px;font-weight:700;font-family:'Nunito',sans-serif;margin:4px 0;letter-spacing:-0.5px}
+.stat .sub{font-size:13px;color:#999;font-weight:400}
 .card{background:white;border-radius:20px;padding:18px;margin-top:16px}
-.card h3{font-family:'Poppins',sans-serif;font-size:21px}
+.card h3{font-family:'Nunito',sans-serif;font-size:20px;font-weight:700}
 .card h3 span{color:#1a6b35}
-.card .sub{font-size:13px;color:#888;margin:4px 0 14px}
+.card .sub{font-size:13px;color:#888;margin:4px 0 14px;font-weight:400}
 .vchart{display:flex;gap:8px;align-items:flex-end;height:200px;background:#f8fdf8;border-radius:14px;padding:16px 10px 0;border:1px solid #eef3ee}
 .vcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-.vcol .vval{font-size:12px;font-weight:800;color:#0d4d24;margin-bottom:6px;background:white;padding:2px 6px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.vcol .vval{font-size:12px;font-weight:700;color:#0d4d24;margin-bottom:6px;background:white;padding:2px 6px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
 .vcol .vbar{width:100%;max-width:42px;background:#22a047;border-radius:10px 10px 0 0;min-height:8px}
 .vlabels{display:flex;gap:8px;padding:8px 10px 0}
-.vlabels span{flex:1;text-align:center;font-size:11px;font-weight:700;color:#555}
-.line-box{background:linear-gradient(180deg,#f0fdf4,#fff);border:1px solid #bbf7d0;border-radius:16px;padding:14px 12px 10px;margin-bottom:14px}
+.vlabels span{flex:1;text-align:center;font-size:11px;font-weight:600;color:#555}
+.line-box{background:linear-gradient(180deg,#f0fdf4,#fff);border:1px solid #bbf7d0;border-radius:16px;padding:14px 12px 10px;margin-bottom:4px}
 .line-box.orange{background:linear-gradient(180deg,#fffbeb,#fff7e6);border-color:#fde68a;box-shadow:0 8px 20px rgba(245,158,11,.12)}
-.line-box .line-title{font-size:12px;font-weight:800;text-align:center;margin-bottom:6px}
-.line-box svg{width:100%;height:130px;display:block;overflow:visible}
+.line-box .line-title{font-size:12px;font-weight:700;text-align:center;margin-bottom:6px}
+.line-box svg{width:100%;height:140px;display:block;overflow:visible}
 .line-labels{display:flex;justify-content:space-between;margin-top:6px}
-.line-labels span{font-size:11px;font-weight:700;color:#555;text-align:center;flex:1}
+.line-labels span{font-size:11px;font-weight:600;color:#555;text-align:center;flex:1}
 .legend-row{display:flex;gap:8px;justify-content:center;margin:10px 0 4px;flex-wrap:wrap}
 .legend-row span{font-size:12px;font-weight:600;background:#f2f8f2;padding:6px 10px;border-radius:999px}
-.row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.row .day{width:105px;font-weight:600;font-size:14px;flex-shrink:0}
-.row .track{flex:1;background:#eee;height:28px;border-radius:999px;overflow:hidden}
-.row .fill{height:100%;border-radius:999px;display:flex;align-items:center;padding-left:10px;color:white;font-weight:700;font-size:13px;min-width:52px}
-.row .val-right{width:78px;text-align:right;font-size:14px}
-.result{background:#e8f5e9;border-left:5px solid #1a6b35;border-radius:12px;padding:14px;margin-top:14px;font-size:15px;line-height:1.5}
-.result b{color:#0d4d24}
-footer{text-align:center;font-size:12px;color:#888;padding:16px;line-height:1.5}
+.moist-box{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px;text-align:center;font-size:13px;line-height:1.6;margin-top:10px;font-weight:400}
+.moist-box b{color:#15803d;font-weight:700}
+.result{background:#e8f5e9;border-left:5px solid #1a6b35;border-radius:12px;padding:14px;margin-top:14px;font-size:14px;line-height:1.6;font-weight:400}
+.result b{color:#0d4d24;font-weight:700}
+footer{text-align:center;font-size:12px;color:#888;padding:16px;line-height:1.5;font-weight:400}
 </style>
 </head>
 <body>
@@ -122,26 +119,24 @@ footer{text-align:center;font-size:12px;color:#888;padding:16px;line-height:1.5}
 </div>
 
 <div class="card">
-<h3>Chart 2: Soil Temperature & <span>Soil Moisture</span></h3><p class="sub">Do I need to water? — Water only • Line + Bar with two y-axes</p>
+<h3>Chart 2: Soil Temperature & <span>Soil Moisture</span></h3><p class="sub">Do I need to water? — Line only</p>
 <div class="line-box">
 <div class="line-title" style="color:#dc2626">🔴 LINE = Soil Temperature (°C) — Left Y-Axis</div>
 <svg id="tempSvg" viewBox="0 0 700 200" preserveAspectRatio="none"></svg>
 <div class="line-labels" id="tempLabels"></div>
 </div>
-<div class="legend-row"><span style="color:#dc2626">🔴 Line = Temp — Left</span><span style="color:#15803d">🟢 Bar = Moisture — Right</span></div>
-<div id="chart2"></div>
+<div class="moist-box" id="moistBox"></div>
 <div class="result" id="result2"></div>
 </div>
 
 <div class="card">
-<h3>Chart 3: <span>Air Quality (PM2.5) ✨ WOW LINE</span></h3><p class="sub">Safe to spray? — Air Quality only • Line</p>
+<h3>Chart 3: <span>Air Quality (PM2.5) ✨ WOW LINE</span></h3><p class="sub">Safe to spray? — Line only</p>
 <div class="line-box orange">
 <div class="line-title" style="color:#d97706">🟠 WOW LINE = PM2.5 — Low line = Clean air, Safe to spray ✅</div>
 <svg id="pmSvg" viewBox="0 0 700 200" preserveAspectRatio="none"></svg>
 <div class="line-labels" id="pmLabels"></div>
 </div>
 <div class="legend-row"><span>🟠 Line going down = Cleaner air</span><span>✅ Low = Safe to spray</span><span>⭐ Lowest point = Best air day</span></div>
-<div id="chart3"></div>
 <div class="result" id="result3"></div>
 </div>
 <footer>Data: Open-Meteo Forecast API + Open-Meteo Air Quality API<br>Weather & Farm • For farmers in Zamboanga Sibugay 💚</footer>
@@ -169,8 +164,8 @@ pts.forEach(function(p){
 var isMin=p.v===min;
 html+='<circle cx="'+p.x+'" cy="'+p.y+'" r="'+(isMin?12:9)+'" fill="white" stroke="'+color+'" stroke-width="3" />';
 if(isMin){html+='<circle cx="'+p.x+'" cy="'+p.y+'" r="18" fill="'+color+'" opacity="0.15" />';}
-html+='<text x="'+p.x+'" y="'+(p.y-18)+'" text-anchor="middle" font-size="16" font-weight="800" fill="'+color+'">'+p.v.toFixed(1)+unit+'</text>';
-if(isMin){html+='<text x="'+p.x+'" y="'+(p.y+30)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#059669">⭐ BEST</text>';}
+html+='<text x="'+p.x+'" y="'+(p.y-18)+'" text-anchor="middle" font-size="16" font-weight="700" fill="'+color+'" font-family="Nunito">'+p.v.toFixed(1)+unit+'</text>';
+if(isMin){html+='<text x="'+p.x+'" y="'+(p.y+30)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#059669" font-family="Nunito">⭐ BEST</text>';}
 });
 svg.innerHTML=html;
 }
@@ -204,15 +199,11 @@ var rainyDays=labels.filter(function(d,i){return rain[i]>=2}).map(function(d){re
 document.getElementById('result1').innerHTML='<b>Result:</b> Total rain <b>'+totalRain.toFixed(1)+' mm</b>. Rainiest <b>'+fmt(labels[rainiest])+' ('+rain[rainiest].toFixed(1)+' mm)</b>. Rainy days '+rainyDays.join(', ')+'.';
 document.getElementById('tempLabels').innerHTML=labels.map(function(d){return '<span>'+fmtShort(d)+'</span>'}).join('');
 makeLine('tempSvg',soilTemp,'#ef4444','°');
-var h2='';labels.forEach(function(d,i){var pct=(soilMoist[i]/0.4*100);h2+='<div class="row"><div class="day">'+fmt(d)+'</div><div class="track"><div class="fill" style="width:'+Math.max(pct,14)+'%;background:#22c55e">'+soilMoist[i].toFixed(3)+'</div></div><div class="val-right">'+soilTemp[i].toFixed(1)+'°C / '+soilMoist[i].toFixed(3)+'</div></div>';});
-document.getElementById('chart2').innerHTML=h2;
+document.getElementById('moistBox').innerHTML='🌱 <b>Soil Moisture (Right Axis):</b> '+labels.map(function(d,i){return fmtShort(d)+' = <b>'+soilMoist[i].toFixed(3)+'</b>'}).join(' &nbsp;|&nbsp; ');
 var avgTemp=soilTemp.reduce(function(a,b){return a+b},0)/soilTemp.length;
 document.getElementById('result2').innerHTML='<b>Result:</b> Avg soil <b>'+avgMoist.toFixed(3)+'</b>. Water on <b>'+fmt(labels[waterIdx])+'</b>. Soil temp <b>'+avgTemp.toFixed(1)+'°C</b>. '+(avgMoist>0.15?'Moisture is above 0.15, farmer does NOT need to water.':'Moisture is below 0.15, farmer needs to water.');
 document.getElementById('pmLabels').innerHTML=labels.map(function(d){return '<span>'+fmtShort(d)+'</span>'}).join('');
 makeLine('pmSvg',pm25,'#f59e0b','');
-var maxPm=Math.max.apply(null,pm25);
-var h3='';labels.forEach(function(d,i){var pct=maxPm>0?(pm25[i]/maxPm*100):0;h3+='<div class="row"><div class="day">'+fmt(d)+'</div><div class="track"><div class="fill" style="width:'+Math.max(pct,14)+'%;background:linear-gradient(90deg,#fbbf24,#f59e0b)">'+pm25[i].toFixed(1)+'</div></div><div class="val-right">'+pm25[i].toFixed(1)+' µg/m³</div></div>';});
-document.getElementById('chart3').innerHTML=h3;
 var avgPm=pm25.reduce(function(a,b){return a+b},0)/pm25.length;
 var bestAir=0;pm25.forEach(function(v,i){if(v<pm25[bestAir])bestAir=i;});
 document.getElementById('result3').innerHTML='<b>Result:</b> Average PM2.5 is <b>'+avgPm.toFixed(1)+' µg/m³</b>. Air is clean — safe to spray. Cleanest air <b>'+fmt(labels[bestAir])+' ('+pm25[bestAir].toFixed(1)+')</b>. Best spray <b>'+fmt(labels[bestSpray])+' ('+rain[bestSpray].toFixed(1)+' mm)</b>.';
@@ -231,4 +222,4 @@ Promise.all([fetch(weatherUrl).then(function(r){return r.json()}),fetch(airUrl).
 loadData();
 </script>
 </body>
-  </html>
+                         </html>
