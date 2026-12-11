@@ -79,7 +79,7 @@ footer{text-align:center;font-size:12px;color:#888;padding:16px;line-height:1.5;
 </div>
 <div class="best-title"><h2>🏆 Best Day This Week</h2><p>What day is best? — Spray + Water</p></div>
 <div class="best-grid">
-<div class="best-card"><div>👑</div><div class="big-icon">🧴</div><div class="label">BEST DAY TO SPRAY</div><div class="date" id="sprayDate">Tue, Dec 8</div><div class="desc" id="sprayDesc">Rain only 0.5 mm — driest day. Also good: Mon, Dec 7 (1.3 mm), Thu, Dec 10 (1.1 mm)</div><span class="badge-spray">⭐ BEST SPRAY DAY</span></div>
+<div class="best-card"><div>👑</div><div class="big-icon">🧴</div><div class="label">BEST DAY TO SPRAY</div><div class="date" id="sprayDate">Tue, Dec 8</div><div class="desc" id="sprayDesc">Rain only 0.5 mm — driest day. Also good: Mon, Dec 7 (1.3 mm), Thu, Dec 10 (1.1 mm)</div><span class="badge-spray">BEST SPRAY DAY</span></div>
 <div class="best-card blue"><div>💧</div><div class="big-icon">💧</div><div class="label">BEST DAY TO WATER</div><div class="date" id="waterDate">Mon, Dec 7</div><div class="desc" id="waterDesc">Soil 0.000</div><span class="badge-water">💧 WATER DAY</span></div>
 </div>
 <div class="place-card"><b>📍 Place</b>
@@ -135,7 +135,7 @@ footer{text-align:center;font-size:12px;color:#888;padding:16px;line-height:1.5;
 function fmt(d){return new Date(d+'T00:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}
 function fmtShort(d){return new Date(d+'T00:00:00').toLocaleDateString('en-US',{weekday:'short',day:'numeric'});}
 function avgPerDay(times,values){var map={};times.forEach(function(t,i){var d=t.slice(0,10);if(!map[d])map[d]=[];if(values[i]!=null)map[d].push(values[i]);});return Object.keys(map).sort().map(function(d){var a=map[d];return a.length?a.reduce(function(x,y){return x+y},0)/a.length:0;});}
-function makeLine(svgId,vals,color,unit,markBest){
+function makeLine(svgId,vals,color,unit){
 var max=Math.max.apply(null,vals),min=Math.min.apply(null,vals);
 var W=700,H=200,padX=50,padTop=32,padBot=20;
 var pts=vals.map(function(v,i){var x=padX+(i/(vals.length-1))*(W-padX*2);var y=padTop+(1-((v-min)/((max-min)||1)))*(H-padTop-padBot);return {x:x,y:y,v:v};});
@@ -149,11 +149,8 @@ html+='<line x1="50" y1="180" x2="650" y2="180" stroke="#e5e7eb" stroke-width="1
 html+='<polygon points="'+areaPts+'" fill="url(#'+gid+')" />';
 html+='<polyline points="'+linePts+'" fill="none" stroke="'+color+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />';
 pts.forEach(function(p){
-var isMin=p.v===min && markBest;
-html+='<circle cx="'+p.x+'" cy="'+p.y+'" r="'+(isMin?12:9)+'" fill="white" stroke="'+color+'" stroke-width="3" />';
-if(isMin){html+='<circle cx="'+p.x+'" cy="'+p.y+'" r="18" fill="'+color+'" opacity="0.15" />';}
+html+='<circle cx="'+p.x+'" cy="'+p.y+'" r="9" fill="white" stroke="'+color+'" stroke-width="3" />';
 html+='<text x="'+p.x+'" y="'+(p.y-18)+'" text-anchor="middle" font-size="16" font-weight="700" fill="'+color+'" font-family="Nunito">'+p.v.toFixed(1)+unit+'</text>';
-if(isMin){html+='<text x="'+p.x+'" y="'+(p.y+30)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#059669" font-family="Nunito">⭐ BEST</text>';}
 });
 svg.innerHTML=html;
 }
@@ -194,7 +191,7 @@ document.getElementById('chart2').innerHTML=h2;
 var avgTemp=soilTemp.reduce(function(a,b){return a+b},0)/soilTemp.length;
 document.getElementById('result2').innerHTML='<b>Result:</b> Average soil moisture <b>'+avgMoist.toFixed(3)+'</b>. Water on <b>'+fmt(labels[waterIdx])+'</b>. Average soil temperature <b>'+avgTemp.toFixed(1)+'°C</b>. '+(avgMoist>0.15?'Moisture is above 0.15, farmer does NOT need to water.':'Moisture is below 0.15, farmer needs to water.');
 document.getElementById('pmLabels').innerHTML=labels.map(function(d){return '<span>'+fmtShort(d)+'</span>'}).join('');
-makeLine('pmSvg',pm25,'#f59e0b','',true);
+makeLine('pmSvg',pm25,'#f59e0b','');
 var avgPm=pm25.reduce(function(a,b){return a+b},0)/pm25.length;
 var goodSpray=sorted.slice(0,3).map(function(o){return fmt(labels[o.i])+' ('+rain[o.i].toFixed(1)+' mm)'}).join(', ');
 document.getElementById('result3').innerHTML='<b>Result:</b> Average PM2.5 is <b>'+avgPm.toFixed(1)+' µg/m³</b>. Good days to spray: <b>'+goodSpray+'</b>.';
@@ -213,4 +210,4 @@ Promise.all([fetch(weatherUrl).then(function(r){return r.json()}),fetch(airUrl).
 loadData();
 </script>
 </body>
- </html>
+</html>
