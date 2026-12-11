@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Weather & Soil Moisture</title>
+<title>Weather & Farm</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -54,17 +54,18 @@ select{flex:1;padding:12px;border-radius:12px;border:1.5px solid #ccc;font-size:
 .vcol .vbar{width:100%;max-width:42px;background:#22a047;border-radius:10px 10px 0 0;min-height:8px}
 .vlabels{display:flex;gap:8px;padding:8px 10px 0}
 .vlabels span{flex:1;text-align:center;font-size:11px;font-weight:600;color:#555}
-/* CHART 2 - BAR ONLY, VERTICAL - FIXED, WALAY LINE */
-.vchart2{display:flex;gap:8px;align-items:flex-end;height:200px;background:#f0fdf4;border-radius:14px;padding:16px 10px 0;border:1px solid #bbf7d0}
-.vchart2 .vcol .vbar{background:#166534}
-/* CHART 3 - LINE ONLY, WALAY CLEAN AIR */
+/* CHART 2 - SOIL MOISTURE ONLY - HORIZONTAL BAR */
+.hrow{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.hrow .hday{width:68px;font-size:13px;font-weight:700;color:#333;flex-shrink:0}
+.hrow .htrack{flex:1;background:#e5e7eb;height:26px;border-radius:999px;overflow:hidden}
+.hrow .hfill{height:100%;background:#166534;border-radius:999px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:white;font-weight:700;font-size:11px;min-width:34px}
+.hrow .hval{width:58px;font-size:13px;font-weight:700;color:#166534;text-align:left}
+/* CHART 3 - LINE */
 .line-box{background:linear-gradient(180deg,#fffbeb,#fff7e6);border:1px solid #fde68a;border-radius:16px;padding:14px 12px 10px}
 .line-box .line-title{font-size:12px;font-weight:700;text-align:center;margin-bottom:6px}
 .line-box svg{width:100%;height:140px;display:block;overflow:visible}
 .line-labels{display:flex;justify-content:space-between;margin-top:6px}
 .line-labels span{font-size:11px;font-weight:600;color:#555;text-align:center;flex:1}
-.legend-row{display:flex;gap:8px;justify-content:center;margin:10px 0 4px;flex-wrap:wrap}
-.legend-row span{font-size:12px;font-weight:600;background:#f2f8f2;padding:6px 10px;border-radius:999px}
 .result{background:#e8f5e9;border-left:5px solid #1a6b35;border-radius:12px;padding:14px;margin-top:14px;font-size:14px;line-height:1.6;font-weight:400}
 .result b{color:#0d4d24;font-weight:700}
 footer{text-align:center;font-size:12px;color:#888;padding:16px;line-height:1.5;font-weight:400}
@@ -74,7 +75,7 @@ footer{text-align:center;font-size:12px;color:#888;padding:16px;line-height:1.5;
 <div class="wrap">
 <div class="hero">
 <div class="hero-top"><span class="pill-top">🌾 For Farmers • Zamboanga Sibugay</span><span class="moon">🌙</span></div>
-<h1>Weather <span>&</span> Soil Moisture</h1>
+<h1>Weather <span>&</span> Farm</h1>
 <p>What is the best day for spraying and watering my crops this week?</p>
 <div class="today-card"><div class="emoji" id="todayEmoji">🌦️</div><div><b id="todayTitle">Light Rain Today</b><br><span id="todaySub">Rain 4.1 mm — be careful</span></div></div>
 </div>
@@ -120,15 +121,13 @@ footer{text-align:center;font-size:12px;color:#888;padding:16px;line-height:1.5;
 </div>
 
 <div class="card">
-<h3>Chart 2: Soil Temperature & <span>Soil Moisture</span></h3><p class="sub">Do I need to water? — Bar - Vertical only</p>
-<div class="vchart2" id="chart2"></div>
-<div class="vlabels" id="chart2Labels"></div>
+<h3>Chart 2: <span>Soil Moisture</span></h3><p class="sub">Do I need to water? — Soil Moisture only • Bar - Horizontal</p>
+<div id="chart2"></div>
 <div class="result" id="result2"></div>
-</div>
+ </div>
 
-<div class="card">
-<h3>Chart 3: <span>Air Quality (PM2.5)</span></h3>
-<p class="sub">Safe to spray? — Line</p>
+  <div class="card">
+<h3>Chart 3: <span>Air Quality (PM2.5)</span></h3><p class="sub">Safe to spray? — Line</p>
 <div class="line-box">
 <div class="line-title" style="color:#d97706">Line = PM2.5</div>
 <svg id="pmSvg" viewBox="0 0 700 200" preserveAspectRatio="none"></svg>
@@ -185,28 +184,24 @@ document.getElementById('sprayDate').innerText=fmt(labels[bestSpray]);
 document.getElementById('sprayDesc').innerText='Rain only '+rain[bestSpray].toFixed(1)+' mm — driest day. Also good: '+fmt(labels[sorted[1].i])+' ('+rain[sorted[1].i].toFixed(1)+' mm), '+fmt(labels[sorted[2].i])+' ('+rain[sorted[2].i].toFixed(1)+' mm)';
 document.getElementById('waterDate').innerText=fmt(labels[waterIdx]);
 document.getElementById('waterDesc').innerText='Soil '+soilMoist[waterIdx].toFixed(3);
-// CHART 1 - VERTICAL BAR - RAIN
 var h1='';labels.forEach(function(d,i){var h=maxRain>0?(rain[i]/maxRain*100):0;h1+='<div class="vcol"><div class="vval">'+rain[i].toFixed(1)+' mm</div><div class="vbar" style="height:'+Math.max(h,8)+'%"></div></div>';});
 document.getElementById('chart1').innerHTML=h1;
 document.getElementById('chart1Labels').innerHTML=labels.map(function(d){return '<span>'+fmtShort(d)+'</span>'}).join('');
 var rainyDays=labels.filter(function(d,i){return rain[i]>=2}).map(function(d){return fmt(d)+' ('+rain[labels.indexOf(d)].toFixed(1)+' mm)';});
 document.getElementById('result1').innerHTML='<b>Result:</b> Total rain <b>'+totalRain.toFixed(1)+' mm</b>. Rainiest <b>'+fmt(labels[rainiest])+' ('+rain[rainiest].toFixed(1)+' mm)</b>. Rainy days '+rainyDays.join(', ')+'.';
-// CHART 2 - BAR ONLY VERTICAL - MOISTURE - FIXED, WALAY LINE, WALAY SAPAW
-var maxMoist=Math.max.apply(null,soilMoist);
-var h2='';
+var maxM=0.4;
+var c2='';
 labels.forEach(function(d,i){
-var h=maxMoist>0?(soilMoist[i]/maxMoist*100):0;
-h2+='<div class="vcol"><div class="vval">'+soilMoist[i].toFixed(3)+'</div><div class="vbar" style="height:'+Math.max(h,8)+'%"></div></div>';
+var pct=Math.max((soilMoist[i]/maxM*100),2);
+c2+='<div class="hrow"><div class="hday">'+fmtShort(d)+'</div><div class="htrack"><div class="hfill" style="width:'+pct+'%"></div></div><div class="hval">'+soilMoist[i].toFixed(3)+'</div></div>';
 });
-document.getElementById('chart2').innerHTML=h2;
-document.getElementById('chart2Labels').innerHTML=labels.map(function(d){return '<span>'+fmtShort(d)+'</span>'}).join('');
+document.getElementById('chart2').innerHTML=c2;
 var avgTemp=soilTemp.reduce(function(a,b){return a+b},0)/soilTemp.length;
-document.getElementById('result2').innerHTML='<b>Result:</b> Average soil moisture <b>'+avgMoist.toFixed(3)+'</b>. Water on <b>'+fmt(labels[waterIdx])+'</b>. Average soil temperature <b>'+avgTemp.toFixed(1)+'°C</b>. '+(avgMoist>0.15?'Moisture is above 0.15, farmer does NOT need to water.':'Moisture is below 0.15, farmer needs to water.');
-// CHART 3 - LINE ONLY - GOOD DAYS TO SPRAY LANG, WALAY CLEAN AIR
+document.getElementById('result2').innerHTML='<b>Result:</b> Average soil moisture <b>'+avgMoist.toFixed(3)+'</b>. Water on <b>'+fmt(labels[waterIdx])+'</b>. '+(avgMoist>0.15?'Moisture is above 0.15, farmer does NOT need to water.':'Moisture is below 0.15, farmer needs to water.');
 document.getElementById('pmLabels').innerHTML=labels.map(function(d){return '<span>'+fmtShort(d)+'</span>'}).join('');
 makeLine('pmSvg',pm25,'#f59e0b','');
-var avgPm=pm25.reduce(function(a,b){return a+b},0)/pm25.length;
-document.getElementById('result3').innerHTML='<b>Result:</b> Average PM2.5 is <b>'+avgPm.toFixed(1)+' µg/m³</b>. Good days to spray: <b>'+fmt(labels[sorted[0].i])+' ('+rain[sorted[0].i].toFixed(1)+' mm), '+fmt(labels[sorted[1].i])+' ('+rain[sorted[1].i].toFixed(1)+' mm), '+fmt(labels[sorted[2].i])+' ('+rain[sorted[2].i].toFixed(1)+' mm)</b>. Best spray <b>'+fmt(labels[bestSpray])+' ('+rain[bestSpray].toFixed(1)+' mm)</b>.';
+var goodSpray=sorted.slice(0,3).map(function(o){return fmt(labels[o.i])+' ('+rain[o.i].toFixed(1)+' mm)';}).join(', ');
+document.getElementById('result3').innerHTML='<b>Result:</b> Good days to spray: <b>'+goodSpray+'</b>. Best spray <b>'+fmt(labels[bestSpray])+' ('+rain[bestSpray].toFixed(1)+' mm)</b>.';
 }
 function showFallback(){
 drawAll(['2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13'],[1.3,0.5,11.8,1.1,4.1,2.4,2.4],[28.5,29.0,28.2,27.5,30.0,29.2,28.6],[0,0,0,0,0,0,0],[3.9,5.1,3.6,3.0,4.3,4.0,2.7],30);
@@ -223,3 +218,4 @@ loadData();
 </script>
 </body>
 </html>
+                         
