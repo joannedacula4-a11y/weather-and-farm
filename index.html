@@ -48,6 +48,15 @@ select{flex:1;padding:12px;border-radius:12px;border:1.5px solid #ccc;font-size:
 .card h3{font-family:'Poppins',sans-serif;font-size:21px}
 .card h3 span{color:#1a6b35}
 .card .sub{font-size:13px;color:#888;margin:4px 0 14px}
+/* CHART 1 - VERTICAL BAR - up to down */
+.vchart{display:flex;gap:8px;align-items:flex-end;height:200px;background:#f8fdf8;border-radius:14px;padding:16px 10px 0;border:1px solid #eef3ee}
+.vcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.vcol .vval{font-size:12px;font-weight:800;color:#0d4d24;margin-bottom:6px;background:white;padding:2px 6px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.vcol .vbar{width:100%;max-width:42px;background:#22a047;border-radius:10px 10px 0 0;min-height:8px}
+.vcol .vday{font-size:11px;font-weight:700;color:#333;margin-top:8px;text-align:center}
+.vlabels{display:flex;gap:8px;padding:8px 10px 0}
+.vlabels span{flex:1;text-align:center;font-size:11px;font-weight:700;color:#555}
+/* CHART 2 & 3 - HORIZONTAL - daan nga design */
 .row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .row .day{width:105px;font-weight:600;font-size:14px;flex-shrink:0}
 .row .track{flex:1;background:#eee;height:28px;border-radius:999px;overflow:hidden}
@@ -103,18 +112,22 @@ footer{text-align:center;font-size:12px;color:#888;padding:16px;line-height:1.5}
 <div class="stat"><div class="lbl">🌧️ Today Rain</div><div class="val" id="statTodayRain">4.1 mm</div><div class="sub">Today only</div></div>
 </div>
 
+<!-- CHART 1 - VERTICAL BAR -->
 <div class="card">
-<h3>Chart 1: Temperature & <span>Rain</span></h3><p class="sub">Is it raining this week? — Rain only</p>
-<div id="chart1"></div>
+<h3>Chart 1: Temperature & <span>Rain</span></h3><p class="sub">Is it raining this week? — Rain only • Bar - Vertical (up to down)</p>
+<div class="vchart" id="chart1"></div>
+<div class="vlabels" id="chart1Labels"></div>
 <div class="result" id="result1"></div>
 </div>
 
+<!-- CHART 2 - HORIZONTAL - daan -->
 <div class="card">
 <h3>Chart 2: Soil Temperature & <span>Soil Moisture</span></h3><p class="sub">Do I need to water? — Water only</p>
 <div id="chart2"></div>
 <div class="result" id="result2"></div>
 </div>
 
+<!-- CHART 3 - HORIZONTAL - daan -->
 <div class="card">
 <h3>Chart 3: <span>Air Quality (PM2.5)</span></h3><p class="sub">Safe to spray? — Air Quality only</p>
 <div id="chart3"></div>
@@ -126,6 +139,7 @@ footer{text-align:center;font-size:12px;color:#888;padding:16px;line-height:1.5}
 
 <script>
 function fmt(d){return new Date(d+'T00:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}
+function fmtShort(d){return new Date(d+'T00:00:00').toLocaleDateString('en-US',{weekday:'short',day:'numeric'});}
 function avgPerDay(times,values){var map={};times.forEach(function(t,i){var d=t.slice(0,10);if(!map[d])map[d]=[];if(values[i]!=null)map[d].push(values[i]);});return Object.keys(map).sort().map(function(d){var a=map[d];return a.length?a.reduce(function(x,y){return x+y},0)/a.length:0;});}
 function drawAll(labels,rain,soilTemp,soilMoist,pm25,maxTemp){
 var cityName=document.getElementById('city').options[document.getElementById('city').selectedIndex].text;
@@ -150,14 +164,24 @@ document.getElementById('sprayDate').innerText=fmt(labels[bestSpray]);
 document.getElementById('sprayDesc').innerText='Rain only '+rain[bestSpray].toFixed(1)+' mm — driest day. Also good: '+fmt(labels[sorted[1].i])+' ('+rain[sorted[1].i].toFixed(1)+' mm), '+fmt(labels[sorted[2].i])+' ('+rain[sorted[2].i].toFixed(1)+' mm)';
 document.getElementById('waterDate').innerText=fmt(labels[waterIdx]);
 document.getElementById('waterDesc').innerText='Soil '+soilMoist[waterIdx].toFixed(3);
-var h1='';labels.forEach(function(d,i){var pct=maxRain>0?(rain[i]/maxRain*100):0;h1+='<div class="row"><div class="day">'+fmt(d)+'</div><div class="track"><div class="fill" style="width:'+Math.max(pct,12)+'%;background:#22a047">'+rain[i].toFixed(1)+'</div></div><div class="val-right">'+rain[i].toFixed(1)+' mm</div></div>';});
+
+// CHART 1 - VERTICAL BAR - up to down
+var h1='';labels.forEach(function(d,i){
+var h=maxRain>0?(rain[i]/maxRain*100):0;
+h1+='<div class="vcol"><div class="vval">'+rain[i].toFixed(1)+' mm</div><div class="vbar" style="height:'+Math.max(h,8)+'%"></div></div>';
+});
 document.getElementById('chart1').innerHTML=h1;
+document.getElementById('chart1Labels').innerHTML=labels.map(function(d){return '<span>'+fmtShort(d)+'</span>'}).join('');
 var rainyDays=labels.filter(function(d,i){return rain[i]>=2}).map(function(d){return fmt(d)+' ('+rain[labels.indexOf(d)].toFixed(1)+' mm)';});
 document.getElementById('result1').innerHTML='<b>Result:</b> Total rain <b>'+totalRain.toFixed(1)+' mm</b>. Rainiest <b>'+fmt(labels[rainiest])+' ('+rain[rainiest].toFixed(1)+' mm)</b>. Rainy days '+rainyDays.join(', ')+'.';
+
+// CHART 2 - HORIZONTAL - daan
 var h2='';labels.forEach(function(d,i){h2+='<div class="row"><div class="day">'+fmt(d)+'</div><div class="track"><div class="fill" style="width:14%;background:#22a047">'+soilMoist[i].toFixed(3)+'</div></div><div class="val-right">'+soilMoist[i].toFixed(3)+'</div></div>';});
 document.getElementById('chart2').innerHTML=h2;
 var avgTemp=soilTemp.reduce(function(a,b){return a+b},0)/soilTemp.length;
 document.getElementById('result2').innerHTML='<b>Result:</b> Avg soil <b>'+avgMoist.toFixed(3)+'</b>. Water on <b>'+fmt(labels[waterIdx])+'</b>. Soil temp <b>'+avgTemp.toFixed(1)+'°C</b>.';
+
+// CHART 3 - HORIZONTAL - daan
 var maxPm=Math.max.apply(null,pm25);
 var h3='';labels.forEach(function(d,i){var pct=maxPm>0?(pm25[i]/maxPm*100):0;h3+='<div class="row"><div class="day">'+fmt(d)+'</div><div class="track"><div class="fill" style="width:'+Math.max(pct,14)+'%;background:#f59e0b">'+pm25[i].toFixed(1)+'</div></div><div class="val-right">'+pm25[i].toFixed(1)+' µg/m³</div></div>';});
 document.getElementById('chart3').innerHTML=h3;
@@ -178,4 +202,4 @@ Promise.all([fetch(weatherUrl).then(function(r){return r.json()}),fetch(airUrl).
 loadData();
 </script>
 </body>
-                                              </html>
+  </html>
