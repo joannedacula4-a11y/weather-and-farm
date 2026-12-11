@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Weather & Farm</title>
+<title>Weather & Soil Moisture</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -48,25 +48,21 @@ select{flex:1;padding:12px;border-radius:12px;border:1.5px solid #ccc;font-size:
 .card h3{font-size:20px;font-weight:700}
 .card h3 span{color:#1a6b35}
 .card .sub{font-size:13px;color:#888;margin:4px 0 14px;font-weight:400}
-/* CHART 1 - VERTICAL */
 .vchart{display:flex;gap:8px;align-items:flex-end;height:200px;background:#f8fdf8;border-radius:14px;padding:16px 10px 0;border:1px solid #eef3ee}
 .vcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .vcol .vval{font-size:12px;font-weight:700;color:#0d4d24;margin-bottom:6px;background:white;padding:2px 6px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
 .vcol .vbar{width:100%;max-width:42px;background:#22a047;border-radius:10px 10px 0 0;min-height:8px}
 .vlabels{display:flex;gap:8px;padding:8px 10px 0}
 .vlabels span{flex:1;text-align:center;font-size:11px;font-weight:600;color:#555}
-/* CHART 2 - CORRECT: LINE + BAR TWO Y-AXES IN ONE BOX */
-.combo{position:relative;height:240px;background:linear-gradient(180deg,#f0fdf4,#fff);border:1px solid #bbf7d0;border-radius:16px;padding:28px 36px 32px 36px;overflow:hidden}
-.combo .grid{position:absolute;left:36px;right:36px;top:28px;bottom:32px;display:flex;flex-direction:column;justify-content:space-between}
-.combo .grid div{border-top:1px dashed #d6ecd6;height:1px}
-.combo .y-left{position:absolute;left:6px;top:28px;bottom:32px;width:26px;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;font-weight:700;color:#dc2626;text-align:right}
-.combo .y-right{position:absolute;right:6px;top:28px;bottom:32px;width:26px;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;font-weight:700;color:#15803d;text-align:left}
-.combo .bars{position:absolute;left:36px;right:36px;top:28px;bottom:32px;display:flex;gap:10px;align-items:flex-end}
-.combo .bcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-.combo .bbar{width:100%;max-width:34px;background:linear-gradient(180deg,#4ade80,#16a34a);border-radius:8px 8px 0 0;min-height:6px;opacity:.85}
-.combo svg{position:absolute;left:36px;right:36px;top:28px;bottom:32px;width:calc(100% - 72px);height:calc(100% - 60px);overflow:visible}
-.combo .xlabels{position:absolute;left:36px;right:36px;bottom:8px;display:flex;gap:10px}
-.combo .xlabels span{flex:1;text-align:center;font-size:11px;font-weight:600;color:#555}
+/* CHART 2 - NEW TYPE: DUAL LINE + AREA, NO BAR */
+.dual-box{position:relative;height:250px;background:linear-gradient(180deg,#f0fdf4,#fff);border:1px solid #bbf7d0;border-radius:16px;padding:28px 36px 32px 36px;overflow:hidden}
+.dual-box .grid{position:absolute;left:36px;right:36px;top:28px;bottom:32px;display:flex;flex-direction:column;justify-content:space-between}
+.dual-box .grid div{border-top:1px dashed #d6ecd6;height:1px}
+.dual-box .y-left{position:absolute;left:6px;top:28px;bottom:32px;width:26px;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;font-weight:700;color:#dc2626;text-align:right}
+.dual-box .y-right{position:absolute;right:6px;top:28px;bottom:32px;width:26px;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;font-weight:700;color:#15803d;text-align:left}
+.dual-box svg{position:absolute;left:36px;right:36px;top:28px;bottom:32px;width:calc(100% - 72px);height:calc(100% - 60px);overflow:visible}
+.dual-box .xlabels{position:absolute;left:36px;right:36px;bottom:8px;display:flex;gap:10px}
+.dual-box .xlabels span{flex:1;text-align:center;font-size:11px;font-weight:600;color:#555}
 /* CHART 3 - WOW LINE */
 .line-box{background:linear-gradient(180deg,#fffbeb,#fff7e6);border:1px solid #fde68a;border-radius:16px;padding:14px 12px 10px;box-shadow:0 8px 20px rgba(245,158,11,.12)}
 .line-box .line-title{font-size:12px;font-weight:700;text-align:center;margin-bottom:6px}
@@ -130,9 +126,9 @@ footer{text-align:center;font-size:12px;color:#888;padding:16px;line-height:1.5;
 </div>
 
 <div class="card">
-<h3>Chart 2: Soil Temperature & <span>Soil Moisture</span></h3><p class="sub">Do I need to water? — Line + Bar with two y-axes • Correct na!</p>
-<div class="combo" id="chart2Combo"></div>
-<div class="legend-row"><span style="color:#dc2626">🔴 Line = Soil Temp (°C) — Left Axis</span><span style="color:#15803d">🟢 Bar = Soil Moisture — Right Axis</span></div>
+<h3>Chart 2: Soil Temperature & <span>Soil Moisture</span></h3><p class="sub">Do I need to water? — NEW TYPE: Dual Line + Area with two y-axes • Walay Bar!</p>
+<div class="dual-box" id="chart2Dual"></div>
+<div class="legend-row"><span style="color:#dc2626">🔴 Red Line = Soil Temp (°C) — Left Axis</span><span style="color:#15803d">🟢 Green Area + Line = Soil Moisture — Right Axis</span></div>
 <div class="result" id="result2"></div>
 </div>
 
@@ -146,8 +142,7 @@ footer{text-align:center;font-size:12px;color:#888;padding:16px;line-height:1.5;
 <div class="legend-row"><span>🟠 Line going down = Cleaner air</span><span>✅ Low = Safe to spray</span><span>⭐ Lowest point = Best air day</span></div>
 <div class="result" id="result3"></div>
 </div>
-<footer>Data: Open-Meteo Forecast API + Open-Meteo Air Quality API<br>Weather & Farm • For farmers in Zamboanga Sibugay 💚</footer>
-</div>
+
 
 <script>
 function fmt(d){return new Date(d+'T00:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}
@@ -203,49 +198,46 @@ document.getElementById('chart1').innerHTML=h1;
 document.getElementById('chart1Labels').innerHTML=labels.map(function(d){return '<span>'+fmtShort(d)+'</span>'}).join('');
 var rainyDays=labels.filter(function(d,i){return rain[i]>=2}).map(function(d){return fmt(d)+' ('+rain[labels.indexOf(d)].toFixed(1)+' mm)';});
 document.getElementById('result1').innerHTML='<b>Result:</b> Total rain <b>'+totalRain.toFixed(1)+' mm</b>. Rainiest <b>'+fmt(labels[rainiest])+' ('+rain[rainiest].toFixed(1)+' mm)</b>. Rainy days '+rainyDays.join(', ')+'.';
-// CHART 2 - CORRECT COMBO
+// CHART 2 - NEW: DUAL LINE + AREA, NO BAR
 var maxT=Math.max.apply(null,soilTemp),minT=Math.min.apply(null,soilTemp);
 var maxM=0.4;
 var c2='<div class="grid"><div></div><div></div><div></div><div></div></div>';
 c2+='<div class="y-left"><span>'+maxT.toFixed(0)+'°</span><span>'+((maxT+minT)/2).toFixed(0)+'°</span><span>'+minT.toFixed(0)+'°</span><span>0</span></div>';
 c2+='<div class="y-right"><span>'+maxM.toFixed(1)+'</span><span>'+(maxM*0.66).toFixed(2)+'</span><span>'+(maxM*0.33).toFixed(2)+'</span><span>0</span></div>';
-c2+='<div class="bars">';
-labels.forEach(function(d,i){
-var h=(soilMoist[i]/maxM*100);
-c2+='<div class="bcol"><div class="bbar" style="height:'+Math.max(h,5)+'%" title="'+soilMoist[i].toFixed(3)+'"></div></div>';
+// Moisture as GREEN AREA + LINE (not bar)
+var ptsM=soilMoist.map(function(v,i){var x=(i/(labels.length-1))*100;var y=100-(v/maxM*78+12);return x.toFixed(1)+','+y.toFixed(1);});
+var areaM='0,100 '+ptsM.join(' ')+' 100,100';
+// Temp as RED LINE
+var ptsT=soilTemp.map(function(v,i){var x=(i/(labels.length-1))*100;var y=100-((v-minT)/((maxT-minT)||1)*78+12);return x.toFixed(1)+','+y.toFixed(1);});
+c2+='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="greenArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22c55e" stop-opacity="0.35"/><stop offset="100%" stop-color="#22c55e" stop-opacity="0.02"/></linearGradient></defs><polygon points="'+areaM+'" fill="url(#greenArea)" /><polyline points="'+ptsM.join(' ')+'" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6 3" stroke-linecap="round" /><polyline points="'+ptsT.join(' ')+'" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />';
+soilMoist.forEach(function(v,i){
+var x=(i/(labels.length-1))*100;var y=100-(v/maxM*78+12);
+c2+='<circle cx="'+x+'" cy="'+y+'" r="2.8" fill="white" stroke="#16a34a" stroke-width="2" />';
 });
-c2+='</div>';
-var pts=soilTemp.map(function(v,i){var x=(i/(labels.length-1))*100;var y=100-((v-minT)/((maxT-minT)||1)*78+12);return x.toFixed(1)+','+y.toFixed(1);});
-var area='0,100 '+pts.join(' ')+' 100,100';
-c2+='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="'+area+'" fill="#ef4444" opacity="0.08" /><polyline points="'+pts.join(' ')+'" fill="none" stroke="#ef4444" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />';
 soilTemp.forEach(function(v,i){
-var x=(i/(labels.length-1))*100;
-var y=100-((v-minT)/((maxT-minT)||1)*78+12);
+var x=(i/(labels.length-1))*100;var y=100-((v-minT)/((maxT-minT)||1)*78+12);
 c2+='<circle cx="'+x+'" cy="'+y+'" r="3.2" fill="white" stroke="#ef4444" stroke-width="2.5" />';
 });
 c2+='</svg>';
 c2+='<div class="xlabels">'+labels.map(function(d){return '<span>'+fmtShort(d)+'</span>'}).join('')+'</div>';
-// Temp labels - separate, dili magsapaw
+// Labels - Temp red on top, Moisture green below
 c2+='<div style="position:absolute;left:36px;right:36px;top:28px;bottom:32px;display:flex;pointer-events:none">';
 soilTemp.forEach(function(v,i){
 var y=100-((v-minT)/((maxT-minT)||1)*78+12);
-c2+='<div style="flex:1;position:relative"><span style="position:absolute;left:50%;transform:translateX(-50%);top:'+(y-10)+'%;background:#ef4444;color:white;font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;white-space:nowrap">'+v.toFixed(1)+'°</span></div>';
+c2+='<div style="flex:1;position:relative"><span style="position:absolute;left:50%;transform:translateX(-50%);top:'+(y-12)+'%;background:#ef4444;color:white;font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;white-space:nowrap">'+v.toFixed(1)+'°</span></div>';
 });
 c2+='</div>';
-// Moisture labels sa ilalom sa bar
-c2+='<div style="position:absolute;left:36px;right:36px;bottom:32px;display:flex;gap:10px;pointer-events:none">';
+c2+='<div style="position:absolute;left:36px;right:36px;top:28px;bottom:32px;display:flex;pointer-events:none">';
 soilMoist.forEach(function(v,i){
-c2+='<div style="flex:1;text-align:center"><span style="font-size:10px;font-weight:700;color:#15803d;background:white;padding:1px 4px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.1)">'+v.toFixed(3)+'</span></div>';
+var y=100-(v/maxM*78+12);
+c2+='<div style="flex:1;position:relative"><span style="position:absolute;left:50%;transform:translateX(-50%);top:'+(y+6)+'%;background:#16a34a;color:white;font-size:10px;font-weight:700;padding:2px 5px;border-radius:999px;white-space:nowrap">'+v.toFixed(3)+'</span></div>';
 });
 c2+='</div>';
-document.getElementById('chart2Combo').innerHTML=c2;
+document.getElementById('chart2Dual').innerHTML=c2;
 var avgTemp=soilTemp.reduce(function(a,b){return a+b},0)/soilTemp.length;
 document.getElementById('result2').innerHTML='<b>Result:</b> Avg soil moisture <b>'+avgMoist.toFixed(3)+'</b>. Water on <b>'+fmt(labels[waterIdx])+'</b>. Soil temp <b>'+avgTemp.toFixed(1)+'°C</b>. '+(avgMoist>0.15?'Moisture is above 0.15, farmer does NOT need to water.':'Moisture is below 0.15, farmer needs to water.');
 document.getElementById('pmLabels').innerHTML=labels.map(function(d){return '<span>'+fmtShort(d)+'</span>'}).join('');
 makeWowLine('pmSvg',pm25,'#f59e0b','',true);
 var avgPm=pm25.reduce(function(a,b){return a+b},0)/pm25.length;
 var bestAir=0;pm25.forEach(function(v,i){if(v<pm25[bestAir])bestAir=i;});
-document.getElementById('result3').innerHTML='<b>Result:</b> Average PM2.5 is <b>'+avgPm.toFixed(1)+' µg/m³</b>. Air is clean — safe to spray. Cleanest air <b>'+fmt(labels[bestAir])+' ('+pm25[bestAir].toFixed(1)+')</b>. Best spray <b>'+fmt(labels[bestSpray])+' ('+rain[bestSpray].toFixed(1)+' mm)</b>.';
-}
-function showFallback(){
-drawAll(['2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13'],[1.3,0.5,11.8,1.1,4.1,2.4,2.4],[28.5,29.0,28.2,27.5,30.0,29.2,28.6],[0,0
+document.getElementById('result3').innerHTML='<b>Result:</b> Average PM2.5 is <b>'+avgPm.toFixed(1)+' µg/m³</b>. Air is clean — safe to spray. Cleanest air <b>'+fmt(labels[bestAir])+' ('+pm25[bestAir].toFixed(1)+')</b>. Best spray <b>'+fmt(labels[bestSpray])+' ('+rain[bestSpray].toFixed
