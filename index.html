@@ -3,32 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Weather & Soil Moisture for Farmers</title>
+<title>Weather and Soil Moisture</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box;font-family:Arial,sans-serif}
-  body{margin:0;background:#f0f7f0;padding:14px}
-  .wrap{max-width:900px;margin:auto}
-  header{background:#2e7d32;color:white;padding:18px;border-radius:14px}
-  header h1{margin:0;font-size:22px}
-  header p{margin:6px 0 0;opacity:.9;font-size:14px}
-  .card{background:white;padding:16px;border-radius:14px;margin-top:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-  select{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1px solid #ccc;font-size:16px}
-  .advice{background:#fff8e1;border-left:5px solid #ffb300;padding:12px;border-radius:10px;margin-top:14px;font-size:14px;line-height:1.5}
-  canvas{width:100%!important}
-  footer{text-align:center;font-size:12px;color:#888;margin:16px 0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:#e8f5e9;color:#1a2e1a;min-height:100vh}
+  /* HERO */
+  .hero{background:linear-gradient(135deg,#0f5132 0%,#1a7a4a 45%,#2eb872 100%);color:white;padding:28px 20px 90px;position:relative;overflow:hidden}
+  .hero::after{content:"🌾";position:absolute;right:10px;top:10px;font-size:110px;opacity:.18}
+  .hero::before{content:"☁️";position:absolute;left:20px;bottom:0;font-size:70px;opacity:.15}
+  .wrap{max-width:960px;margin:auto;padding:0 16px;position:relative}
+  .badge{display:inline-block;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.5px}
+  .hero h1{font-family:'Poppins',sans-serif;font-size:34px;line-height:1.05;font-weight:800;margin:14px 0 8px}
+  .hero h1 span{color:#ffe66d}
+  .hero p{opacity:.92;font-size:15px;line-height:1.5;max-width:600px}
+  .hero .q{margin-top:14px;background:white;color:#0f5132;padding:12px 14px;border-radius:12px;font-weight:600;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+  /* MAIN CARD */
+  .main{margin-top:-55px;padding-bottom:30px}
+  .card{background:white;border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.08);margin-bottom:16px;border:1px solid #e6f0e6}
+  .card h3{font-family:'Poppins',sans-serif;font-size:18px;margin-bottom:4px}
+  .card .sub{font-size:12.5px;color:#6a8a6a;margin-bottom:14px;line-height:1.4}
+  label{font-weight:700;font-size:13px;letter-spacing:.3px;color:#2e7d32}
+  select{width:100%;padding:14px 12px;margin-top:8px;border-radius:12px;border:2px solid #d7e8d7;font-size:16px;font-weight:600;background:#f7fdf7;outline:none}
+  select:focus{border-color:#2eb872}
+  /* ADVICE - WOW */
+  .advice{margin-top:16px;background:linear-gradient(135deg,#fff9c4,#fff3a3);border-radius:16px;padding:16px;border:1px solid #ffe66d}
+  .advice b{color:#0f5132}
+  .advice div{margin-bottom:8px;line-height:1.5;font-size:14px}
+  .advice div:last-child{margin:0}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;margin-bottom:8px}
+  .pill-green{background:#c8f7c5;color:#0f5132}
+  .pill-blue{background:#cdeaff;color:#0b4a7a}
+  .pill-purple{background:#e6d9ff;color:#4a1a8a}
+  /* CHART HEADER */
+  .chart-head{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+  .icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+  .icon-blue{background:#e3f2fd}
+  .icon-brown{background:#fff3e0}
+  .icon-green{background:#e8f5e9}
+  canvas{width:100%!important;max-height:280px}
+  .legend{font-size:12px;color:#666;margin-top:10px;background:#f7fdf7;padding:8px 10px;border-radius:10px;line-height:1.5}
+  #status{font-size:12px;color:#888;margin-top:8px;text-align:center}
+  footer{text-align:center;font-size:12px;color:#7a9a7a;padding:10px 0 24px;line-height:1.5}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>🌾 Weather & Soil Moisture</h1>
-    <p>What is the best day for spraying and watering my crops this week?</p>
-    <p>Zamboanga Sibugay</p>
-  </header>
 
+<div class="hero">
+  <div class="wrap">
+    <span class="badge">🌦️ ZAMBOANGA SIBUGAY • LIVE DATA</span>
+    <h1>Weather and<br><span>Soil Moisture</span></h1>
+    <p>For farmers who want to spray smart and water right — no more guessing.</p>
+    <div class="q">❓ What is the best day for spraying and watering my crops this week?</div>
+  </div>
+</div>
+
+<div class="wrap main">
+  <!-- SELECTOR -->
   <div class="card">
-    <label><b>Choose Municipality:</b></label>
+    <label>📍 CHOOSE YOUR MUNICIPALITY</label>
     <select id="city" onchange="loadData()">
       <option value="7.7833,122.5833">Ipil</option>
       <option value="7.4236,122.5886">Tungawan</option>
@@ -48,19 +82,31 @@
       <option value="7.9,122.8333">Roseller Lim</option>
     </select>
     <div class="advice" id="advice">Loading...</div>
-    <p id="status" style="font-size:12px;color:#666"></p>
+    <p id="status"></p>
   </div>
 
-  <!-- CHART 1 - Chart Plan #1 -->
-  <div class="card"><h3>1. Daily Rain</h3><p>Daily precipitation_sum — API 1 Forecast | Bar | Quantitative over time | Length</p><canvas id="chartRain"></canvas></div>
+  <!-- CHART 1 -->
+  <div class="card">
+    <div class="chart-head"><div class="icon icon-blue">🌧️</div><div><h3>1. Daily Rain</h3><p class="sub">Daily precipitation_sum — API 1 Forecast • Bar • Quantitative over time • Length</p></div></div>
+    <canvas id="chartRain"></canvas>
+    <div class="legend"><span class="pill pill-blue">HOW TO READ</span><br>Tall bar = heavy rain, do NOT spray. Short bar = dry day, best for spraying. Best day is below 2.0 mm.</div>
+  </div>
 
-  <!-- CHART 2 - Chart Plan #2 -->
-  <div class="card"><h3>2. Soil Temperature & Soil Moisture</h3><p>Daily average soil_temperature_0cm + soil_moisture_0_to_1cm — API 1 Forecast | Line + Bar with two y-axes | Quantitative over time | Position + Length</p><canvas id="chartSoil"></canvas></div>
+  <!-- CHART 2 -->
+  <div class="card">
+    <div class="chart-head"><div class="icon icon-brown">🌡️</div><div><h3>2. Soil Temperature & Soil Moisture</h3><p class="sub">Daily average soil_temperature_0cm + soil_moisture_0_to_1cm — API 1 Forecast • Line + Bar with two y-axes • Position + Length</p></div></div>
+    <canvas id="chartSoil"></canvas>
+    <div class="legend"><span class="pill pill-green">HOW TO READ</span><br><b>Line = Temperature (°C)</b> left axis &nbsp;|&nbsp; <b>Bar = Moisture (m³/m³)</b> right axis. If moisture is above 0.15, farmer does NOT need to water.</div>
+  </div>
 
-  <!-- CHART 3 - Chart Plan #3 -->
-  <div class="card"><h3>3. Air Quality - PM2.5</h3><p>Daily average pm2_5 — API 2 Air Quality | Line | Quantitative over time | Position</p><canvas id="chartAir"></canvas></div>
+  <!-- CHART 3 -->
+  <div class="card">
+    <div class="chart-head"><div class="icon icon-green">🌬️</div><div><h3>3. Air Quality — PM2.5</h3><p class="sub">Daily average pm2_5 — API 2 Air Quality • Line • Quantitative over time • Position</p></div></div>
+    <canvas id="chartAir"></canvas>
+    <div class="legend"><span class="pill pill-purple">HOW TO READ</span><br>Line going down = air getting cleaner. Low line = clean air, safe to spray.</div>
+  </div>
 
-  <footer>Data: Open-Meteo Forecast API + Open-Meteo Air Quality API</footer>
+  <footer>Data: Open-Meteo Forecast API + Open-Meteo Air Quality API<br>Made for farmers in Zamboanga Sibugay 💚</footer>
 </div>
 
 <script>
@@ -78,18 +124,18 @@ function drawCharts(labels, rain, soilTemp, soilMoist, pm25){
   // CHART 1 - Bar, Length
   c1=new Chart(document.getElementById('chartRain'),{type:'bar',data:{labels:labels,[STRIPPED] (mm)',data:rain,[STRIPPED]
 
-  // CHART 2 - Line + Bar with TWO y-axes - from Chart Plan #2
+  // CHART 2 - Line + Bar with TWO y-axes
   c2=new Chart(document.getElementById('chartSoil'),{
     data:{labels:labels,[STRIPPED] Temp (°C)',type:'line',data:soilTemp,[STRIPPED] Moisture (m³/m³)',type:'bar',data:soilMoist,[STRIPPED] y:{type:'linear',position:'left',title:{display:true,text:'Temp (°C)'}}, y1:{type:'linear',position:'right',title:{display:true,text:'Moisture (m³/m³)'},grid:{drawOnChartArea:false},min:0,max:0.4}
     }
   });
 
-  // CHART 3 - Line, Position - from Chart Plan #3
+  // CHART 3 - Line, Position
   c3=new Chart(document.getElementById('chartAir'),{type:'line',data:{labels:labels,[STRIPPED] (µg/m³)',data:pm25,[STRIPPED]
 
   let best=0; rain.forEach((v,i)=>{ if(v<rain[best]) best=i; });
   let needWater=soilMoist.some(v=>v<0.15);
-  document.getElementById('advice').innerHTML=`✅ <b>Best day to spray:</b> ${labels[best]} — rain ${rain[best].toFixed(1)} mm (below 2.0 mm)<br>💧 <b>Watering:</b> ${needWater?'Water when moisture is below 0.15':'Moisture is above 0.15, farmer does not need to water'}<br>🌬️ <b>Air:</b> PM2.5 max ${Math.max(...pm25).toFixed(1)} — low line means clean air, safe to spray`;
+  document.getElementById('advice').innerHTML=`<div>✅ <b>Best day to spray:</b> ${labels[best]} — rain ${rain[best].toFixed(1)} mm</div><div>💧 <b>Watering:</b> ${needWater?'Water when moisture is below 0.15':'Moisture is above 0.15, farmer does not need to water'}</div><div>🌬️ <b>Air:</b> PM2.5 max ${Math.max(...pm25).toFixed(1)} — low line means clean air, safe to spray</div>`;
 }
 function showFallback(){
   drawCharts(['2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13'],[0.5,1.2,0.0,3.5,0.8,0.2,1.0],[28.5,29.0,28.2,27.5,28.8,29.2,28.6],[0.22,0.20,0.19,0.24,0.21,0.18,0.17],[8,10,7,12,9,8,7]);
@@ -97,9 +143,7 @@ function showFallback(){
 }
 function loadData(){
   let v=document.getElementById('city').value.split(','); let lat=v[0], lon=v[1];
-  // API 1 - Forecast - same fields as in your Section 2: daily precipitation_sum + hourly soil_temperature_0cm, soil_moisture_0_to_1cm
   let weatherUrl=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=precipitation_sum&hourly=soil_temperature_0cm,soil_moisture_0_to_1cm&timezone=auto&forecast_days=7`;
-  // API 2 - Air Quality - hourly pm2_5
   let airUrl=`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&hourly=pm2_5&timezone=auto&forecast_days=7`;
   Promise.all([fetch(weatherUrl).then(r=>r.json()), fetch(airUrl).then(r=>r.json())])
   .then(([w,a])=>{
